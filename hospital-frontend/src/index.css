@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #arsn-print-area, #arsn-print-area * {
+    visibility: visible;
+  }
+  #arsn-print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}

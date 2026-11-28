@@ -1,0 +1,35 @@
+# Dependencies & Virtual Environments (مجلدات المكتبات الثقيلة)
+node_modules/
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+vendor/
+
+# Build & Compiled Files (ملفات البناء والتشغيل المؤقتة)
+dist/
+build/
+target/
+out/
+*.class
+*.jar
+
+# Environment Variables & Secrets (ملفات كلمات المرور والبيانات الحساسة)
+.env
+.env.local
+.env.*.local
+*.log
+
+# IDE & System Files (ملفات المحرر ونظام التشغيل)
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Environment variables across root and subdirectories
+.env
+**/.env
+.env.*
+**/.env.*
+!.env.example
+!**/.env.example
