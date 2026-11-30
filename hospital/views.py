@@ -191,7 +191,18 @@ class MedicalReportViewSet(viewsets.ModelViewSet):
 # --- ViewSets الخدمات الطبية الأخرى ---
 
 # ⚠️ تأكد من وضع مفتاحك الحقيقي هنا المستخرج من Google AI Studio
-genai.configure(api_key="AIzaSyDVfAXWPNa6cFi4VkKOjtTVA-qpU98rOyo")
+import os
+from pathlib import Path
+
+env_path = Path(__file__).resolve().parent.parent / ".env"
+if env_path.exists():
+    for line in env_path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            key, value = line.split("=", 1)
+            os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
 
 class AIConsultationViewSet(viewsets.ModelViewSet):
     queryset = AIConsultation.objects.all()
@@ -236,7 +247,7 @@ class AIConsultationViewSet(viewsets.ModelViewSet):
 
         try:
             # 🟢 التعديل الصحيح باستخدام الموديل النشط حالياً
-            model = genai.GenerativeModel('gemini-2.5-flash')
+            model = genai.GenerativeModel("gemini-3.8-flash")
             
             # 🟢 الميزة الجوهرية: إجبار الموديل على إرجاع JSON نظيف وقابل للقراءة مباشرة
             ai_response = model.generate_content(
