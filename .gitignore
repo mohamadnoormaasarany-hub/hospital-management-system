@@ -17,8 +17,8 @@ out/
 
 # Environment Variables & Secrets (ملفات كلمات المرور والبيانات الحساسة)
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 *.log
 
 # IDE & System Files (ملفات المحرر ونظام التشغيل)
@@ -26,10 +26,6 @@ out/
 .idea/
 .DS_Store
 Thumbs.db
-# Environment variables across root and subdirectories
-.env
-**/.env
-.env.*
-**/.env.*
-!.env.example
-!**/.env.example
+
+# Project Media (ملفات الوسائط المحلية)
+media/
